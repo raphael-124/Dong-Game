@@ -35,4 +35,4 @@ class Ball(Turtle):
         self.goto(0, 0)
         self.move_speed = 0.1
         self.y_move = abs(self.y_move) * random.choice((-1, 1))  # Random serve direction
-        self.bounce_x()
+        self.x_move *= -1  # Serve toward the other side (bounce_x would also speed the ball up)
