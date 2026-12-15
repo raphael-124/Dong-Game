@@ -1,15 +1,17 @@
 import time
 from tkinter import TclError
 from turtle import Screen
-from walls import Walls, WALL_EDGE, GOAL_X
-from paddle import Paddle, PADDLE_LIMIT
+
+from settings import FIELD_WIDTH, FIELD_HEIGHT, WALL_EDGE, GOAL_X, PADDLE_X, PADDLE_LIMIT, BALL_SPEEDS
+from walls import Walls
+from paddle import Paddle
 from ball import Ball
 from scoreboard import Scoreboard
 
 # Screen setup
 screen = Screen()
 screen.bgcolor("black")
-screen.setup(width=800, height=600)
+screen.setup(width=FIELD_WIDTH, height=FIELD_HEIGHT)
 screen.title("Pong Game")
 screen.tracer(0)
 
@@ -39,21 +41,14 @@ match_seconds = int(match_minutes) * 60
 walls = Walls()
 
 # Create paddles and ball
-r_paddle = Paddle((350, 0))
-l_paddle = Paddle((-350, 0))
+r_paddle = Paddle((PADDLE_X, 0))
+l_paddle = Paddle((-PADDLE_X, 0))
 ball = Ball()
 scoreboard = Scoreboard(match_seconds)
 
 # Set initial ball speed based on user choice
-if ball_speed == "fast":
-    ball.x_move = 15
-    ball.y_move = 15
-elif ball_speed == "medium":
-    ball.x_move = 10
-    ball.y_move = 10
-else:  # slow
-    ball.x_move = 5
-    ball.y_move = 5
+ball.x_move = BALL_SPEEDS[ball_speed]
+ball.y_move = BALL_SPEEDS[ball_speed]
 
 # Keyboard / mouse bindings
 screen.listen()
@@ -123,8 +118,8 @@ try:
             ball.bounce_y(wall_limit)
 
         # Detect collision with paddles
-        if (ball.distance(r_paddle) < 50 and ball.xcor() > 320) or \
-           (ball.distance(l_paddle) < 50 and ball.xcor() < -320):
+        if (ball.distance(r_paddle) < 50 and ball.xcor() > PADDLE_X - 30) or \
+           (ball.distance(l_paddle) < 50 and ball.xcor() < -PADDLE_X + 30):
             ball.bounce_x()
 
         # Detect when right paddle misses

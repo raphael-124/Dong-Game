@@ -1,34 +1,31 @@
-"""Plays an AI vs AI match and saves every frame as EPS for the demo video.
+"""Plays an AI vs AI match in real time - used for recording the demo video.
 
-Usage: DISPLAY=:0 /usr/bin/python3 demo.py [frames]
+Usage: DISPLAY=:0 /usr/bin/python3 demo.py [seconds]
 """
-import os
 import sys
+import time
 
 from turtle import Screen
-from walls import Walls, WALL_EDGE, GOAL_X
+from settings import FIELD_WIDTH, FIELD_HEIGHT, WALL_EDGE, GOAL_X, PADDLE_X
+from walls import Walls
 from paddle import Paddle
 from ball import Ball
 from scoreboard import Scoreboard
 
-OUT_DIR = "/tmp/opencode/demo_frames"
-MATCH_SECONDS = 25
-FRAME_SECONDS = 0.1  # game time per captured frame
-
-frames_wanted = int(sys.argv[1]) if len(sys.argv) > 1 else 250
-os.makedirs(OUT_DIR, exist_ok=True)
+seconds = float(sys.argv[1]) if len(sys.argv) > 1 else 30
+match_seconds = int(seconds)
 
 screen = Screen()
 screen.bgcolor("black")
-screen.setup(width=800, height=600)
+screen.setup(width=FIELD_WIDTH, height=FIELD_HEIGHT)
 screen.title("Pong Demo")
 screen.tracer(0)
 
 walls = Walls()
-r_paddle = Paddle((350, 0))
-l_paddle = Paddle((-350, 0))
+r_paddle = Paddle((PADDLE_X, 0))
+l_paddle = Paddle((-PADDLE_X, 0))
 ball = Ball()
-scoreboard = Scoreboard(MATCH_SECONDS)
+scoreboard = Scoreboard(match_seconds)
 
 
 def ai(paddle, direction):
@@ -42,37 +39,32 @@ def ai(paddle, direction):
         paddle.go_down()
 
 
-for frame in range(frames_wanted):
-    screen.update()
-    canvas = screen.getcanvas()
-    # export exactly the game field (800x600, centered on the canvas)
-    x0 = max(0, (canvas.winfo_width() - 800) // 2)
-    y0 = max(0, (canvas.winfo_height() - 600) // 2)
-    with open(f"{OUT_DIR}/frame_{frame:04d}.eps", "w") as f:
-        f.write(canvas.postscript(
-            colormode="color", x=x0, y=y0, width=800, height=600,
-        ))
+start = time.monotonic()
+try:
+    while time.monotonic() - start < seconds:
+        frame_start = time.monotonic()
+        screen.update()
+        ball.move()
+        ai(r_paddle, 1)
+        ai(l_paddle, -1)
 
-    ball.move()
-    ai(r_paddle, 1)
-    ai(l_paddle, -1)
+        wall_limit = WALL_EDGE - ball.radius
+        if ball.ycor() > wall_limit or ball.ycor() < -wall_limit:
+            ball.bounce_y(wall_limit)
 
-    wall_limit = WALL_EDGE - ball.radius
-    if ball.ycor() > wall_limit or ball.ycor() < -wall_limit:
-        ball.bounce_y(wall_limit)
+        if (ball.distance(r_paddle) < 50 and ball.xcor() > PADDLE_X - 30) or \
+           (ball.distance(l_paddle) < 50 and ball.xcor() < -PADDLE_X + 30):
+            ball.bounce_x()
 
-    if (ball.distance(r_paddle) < 50 and ball.xcor() > 320) or \
-       (ball.distance(l_paddle) < 50 and ball.xcor() < -320):
-        ball.bounce_x()
+        if ball.xcor() > GOAL_X:
+            ball.reset_position()
+            scoreboard.l_point()
+        if ball.xcor() < -GOAL_X:
+            ball.reset_position()
+            scoreboard.r_point()
 
-    if ball.xcor() > GOAL_X:
-        ball.reset_position()
-        scoreboard.l_point()
-    if ball.xcor() < -GOAL_X:
-        ball.reset_position()
-        scoreboard.r_point()
-
-    scoreboard.set_time(MATCH_SECONDS - (frame + 1) * FRAME_SECONDS)
-
-print(f"Captured {frames_wanted} frames in {OUT_DIR}")
-screen.bye()
+        scoreboard.set_time(match_seconds - (time.monotonic() - start))
+        elapsed = time.monotonic() - frame_start
+        time.sleep(max(0, ball.move_speed - elapsed))
+except Exception:
+    pass  # window closed

@@ -1,8 +1,6 @@
 from turtle import Turtle
 
-# The paddle is 100px tall (stretch_wid=5), so its center can go up to
-# this value and its edge will still stop at the wall's inner edge.
-PADDLE_LIMIT = 230
+from settings import PADDLE_LIMIT, PADDLE_SPEED
 
 
 class Paddle(Turtle):
@@ -13,7 +11,7 @@ class Paddle(Turtle):
         self.shapesize(stretch_wid=5, stretch_len=1)
         self.penup()
         self.goto(position)
-        self.move_speed = 20
+        self.move_speed = PADDLE_SPEED
         self.moving_up = False
         self.moving_down = False
 

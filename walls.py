@@ -1,11 +1,6 @@
 from turtle import Turtle
 
-# Inner edge of the top/bottom walls: the ball bounces here,
-# so the visible wall starts exactly where the bounce happens.
-WALL_EDGE = 280
-WALL_THICKNESS = 20
-# A point is scored when the ball crosses this x position.
-GOAL_X = 380
+from settings import FIELD_WIDTH, WALL_EDGE, WALL_THICKNESS, GOAL_X
 
 WALL_COLOR = "#3ddc84"
 GOAL_COLOR = "#6b6b6b"
@@ -28,10 +23,11 @@ class Walls(Turtle):
         self.pensize(WALL_THICKNESS)
         self.color(WALL_COLOR)
         band_y = WALL_EDGE + WALL_THICKNESS / 2
+        half_width = FIELD_WIDTH / 2
         for y in (band_y, -band_y):
-            self.goto(-400, y)
+            self.goto(-half_width, y)
             self.pendown()
-            self.goto(400, y)
+            self.goto(half_width, y)
             self.penup()
 
     def draw_goals(self):

@@ -1,10 +1,12 @@
 from turtle import Turtle
 import math
 
-SCORE_FONT = ("Courier", 40, "normal")
-TIMER_FONT = ("Courier", 20, "normal")
-RESULT_FONT = ("Courier", 46, "bold")
-DETAIL_FONT = ("Courier", 20, "normal")
+from settings import SCORE_X, SCORE_Y
+
+SCORE_FONT = ("Courier", 32, "normal")
+TIMER_FONT = ("Courier", 16, "normal")
+RESULT_FONT = ("Courier", 32, "bold")
+DETAIL_FONT = ("Courier", 14, "normal")
 
 
 class Scoreboard(Turtle):
@@ -25,11 +27,11 @@ class Scoreboard(Turtle):
 
     def update_scoreboard(self):
         self.clear()
-        self.goto(-100, 200)
+        self.goto(-SCORE_X, SCORE_Y)
         self.write(self.l_score, align="center", font=SCORE_FONT)
-        self.goto(100, 200)
+        self.goto(SCORE_X, SCORE_Y)
         self.write(self.r_score, align="center", font=SCORE_FONT)
-        self.goto(0, 200)
+        self.goto(0, SCORE_Y)
         self.color("#9a9a9a")
         self.write(self.format_time(), align="center", font=TIMER_FONT)
         self.color("white")
