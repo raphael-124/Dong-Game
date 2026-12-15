@@ -18,7 +18,7 @@ So I rebuilt the details:
 
 The biggest lesson: it's easy to make something run. It's much harder (and more interesting) to make it feel right. Matching the physics to what the player sees was the part I enjoyed most.
 
-Demo attached 🎬 Code: [add your repo link here]
+Demo attached 🎬 Code: https://github.com/raphael-124/Dong-Game
 
 If you have an old project collecting dust, this is your sign to go back to it.
 
