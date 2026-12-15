@@ -2,36 +2,35 @@
 
 ## Main version
 
-I'm back, and I finally finished something worth posting.
+I almost left this project as "good enough". I'm glad I didn't.
 
-The last few months were exams, school activities and semester work, so LinkedIn (and side projects) had to wait. Once things calmed down, I didn't start something new. I went back to an old project of mine and decided to actually finish it properly: a Pong game in Python.
+I'd been quiet here for months: exams, school activities, the whole semester. When things finally calmed down, I didn't start something new. I reopened an old Pong game I built in Python and decided to finish it properly.
 
-The first version "worked", but it was rough. Invisible walls you couldn't see, paddle limits that didn't match anything, a crash if you closed the window. Classic "it runs, ship it" energy.
+The first version ran. The second one actually feels like a game:
 
-So I rebuilt the details:
-
-🟢 Visible barricades, drawn exactly where the ball bounces, so you can see the limits instead of guessing
+🟢 Walls you can see, drawn exactly where the ball bounces
 🎮 Three ways to play: keyboard, mouse, or against an AI
-⏱️ A real match: countdown timer, and every game ends with WIN, LOSE or DRAW
-🕹️ Smoother controls: paddles move continuously while held and stop exactly at the walls
-📊 A cleaner scoreboard with the score and timer in one row
+⏱️ A real match: countdown timer and a WIN / LOSE / DRAW ending
+🕹️ Controls that move smoothly and stop exactly at the walls
 
-The biggest lesson: it's easy to make something run. It's much harder (and more interesting) to make it feel right. Matching the physics to what the player sees was the part I enjoyed most.
+The lesson I'm keeping: making something work is the easy part. Making it feel right is where the real learning happens.
 
-Demo attached 🎬 Code: https://github.com/raphael-124/Dong-Game
+If you have a project collecting dust, open it this week. You're a better developer than the person who abandoned it.
 
-If you have an old project collecting dust, this is your sign to go back to it.
+Which would you try first: keyboard, mouse, or AI? 👀
 
-#Python #GameDev #Pong #SideProjects #Coding
+Demo 🎬 https://github.com/raphael-124/Dong-Game
+
+#Python #GameDev #Pong #BuildInPublic #SideProjects #LearningInPublic #Coding
 
 ## Short version
 
-Been quiet here for a while. Exams, school, semester stuff. But I came back to an old project of mine and finally perfected it: a Pong game in Python.
+Back after a long semester break, and I finally finished something I'm proud of.
 
-It now has visible walls where the ball actually bounces, keyboard / mouse / AI controls, a match timer and a proper WIN / LOSE / DRAW ending.
+I went back to an old Pong game I built in Python and perfected it: visible walls, keyboard / mouse / AI controls, a match timer and a proper WIN / LOSE / DRAW ending.
 
-Small project, big lesson: finishing something properly is more fun than starting something new.
+Best thing I learned: finishing beats starting.
 
-Demo below 🎬
+Demo 🎬 https://github.com/raphael-124/Dong-Game
 
-#Python #GameDev #SideProjects
+#Python #GameDev #SideProjects #BuildInPublic
