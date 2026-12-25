@@ -31,3 +31,11 @@ Setup dialogs let you pick the ball speed, controls, paddle movement and match l
 `demo/demo.mp4` is a 22 second AI vs AI match recorded at the game's
 phone-style portrait resolution (450x800). `demo.py` plays the same match
 live, so it can be recorded again any time.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started. Feel free to open an issue for bugs, ideas, or questions.
+
+## Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub — it helps others discover it.
